@@ -251,7 +251,7 @@ $ phpcs --config-set php_path /path/to/php
 
 ### Setting the path to CSSLint (PHP_CodeSniffer < 4.0.0)
 
-The `Generic.Debug.CSSLint` sniff will check each CSS file using [CSS Lint](https://csslint.net/). Use the `csslint_path` configuration option to tell the CSSLint sniff where to find the tool.
+The `Generic.Debug.CSSLint` sniff will check each CSS file using [CSS Lint](https://github.com/CSSLint/csslint). Use the `csslint_path` configuration option to tell the CSSLint sniff where to find the tool.
 
 ```bash
 $ phpcs --config-set csslint_path /path/to/csslint
