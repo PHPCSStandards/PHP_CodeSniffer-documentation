@@ -45,14 +45,14 @@ if [[ -z "${CI:-}" ]]; then
   # The `_wiki` directory is created in a previous GitHub Action step.
   # This 'if' block is intended to assist with local development activity.
   rm -rf _wiki/
-  cp -r wiki/ _wiki/
+  cp -R wiki/ _wiki/
 fi
 
 grep -lrF "${MARKER_START}" _wiki | while read -r file_to_process; do
   echo "Processing markers in ${file_to_process}"
 
   while IFS=$'\n' read -r line; do
-    if [[ ${line} = ${MARKER_START}*${MARKER_END} ]]; then
+    if [[ ${line} == ${MARKER_START}*${MARKER_END} ]]; then
       USER_COMMAND="${line##"${MARKER_START}"}"
       USER_COMMAND="${USER_COMMAND%%"${MARKER_END}"}"
 
