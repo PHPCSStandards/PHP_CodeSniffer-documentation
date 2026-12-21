@@ -244,6 +244,31 @@ $ phpcs --encoding=windows-1251 /path/to/code
 <p align="right"><a href="#table-of-contents">back to top</a></p>
 
 
+## Processing Files in Parallel
+
+By default, PHP_CodeSniffer processes one file at a time. When checking a directory with many files, you can use `--parallel` to divide the files into batches. Each child process handles one batch. For example, to check the files in `src` using up to two processes, run the following command.
+
+```bash
+$ phpcs -p --parallel=2 src
+```
+
+With parallel processing enabled, `-p` shows progress per batch instead of per file. For example, if you check three files with the command above, the final count is `2 / 2` because one batch contains two files and the other contains one.
+
+You can also use this option with `phpcbf` to fix files in parallel.
+
+```bash
+$ phpcbf --parallel=2 src
+```
+
+Try setting the number of processes to the number of CPU cores available to your job. Compare the time and memory usage with a run using `--parallel=1`. Each process needs memory, and starting processes can take longer than the time saved on small runs. A single file, including input read from STDIN, cannot be split across processes.
+
+PHP_CodeSniffer falls back to sequential processing if the [PCNTL extension](https://www.php.net/manual/en/pcntl.installation.php) is missing or `pcntl_fork()` is disabled. It also processes files sequentially in interactive mode (`phpcs -a`) and at higher verbosity levels (`-vv` and `-vvv`). If you use the gRPC extension, see the [Requirements](https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Requirements) page before enabling parallel processing.
+
+If a custom sniff relies on information collected from previously checked files, use `--parallel=1`. Each process has its own copy of the sniff and cannot see changes made to it by another process.
+
+<p align="right"><a href="#table-of-contents">back to top</a></p>
+
+
 ## Using a Bootstrap File
 
 PHP_CodeSniffer can optionally include one or more custom bootstrap files before beginning the run. Bootstrap files are included after command line arguments and rulesets have been parsed, and right before files begin to process. These custom files may be used to perform such tasks as manipulating the internal settings of PHP_CodeSniffer that are not exposed through command line arguments. Multiple bootstrap files are separated by commas.
